@@ -157,21 +157,21 @@
   .cell.correct { background: #16a34a !important; color: white !important; }
   .cell.wrong { background: #dc2626 !important; color: white !important; }
 
-  /* Адаптив под мобильные устройства (768px -> 320px) полностью через vw */
+  /* Адаптив под мобильные устройства (768px -> 320px) полностью через vw с увеличенными ячейками */
   @media (max-width: 768px) {
     body {
-      padding: 3vw 1.5vw;
+      padding: 2.5vw 1.5vw;
     }
     h1 {
-      font-size: 5vw;
-      margin-bottom: 2.5vw;
+      font-size: 4.8vw;
+      margin-bottom: 2vw;
     }
     .controls {
       width: 97vw;
-      padding: 2.5vw;
+      padding: 2.2vw;
       border-radius: 2.5vw;
       gap: 2vw;
-      margin-bottom: 2.5vw;
+      margin-bottom: 2vw;
       border-width: 0.3vw;
     }
     button {
@@ -180,7 +180,7 @@
       font-size: 3.3vw;
     }
     .timer-box {
-      padding: 1.8vw 3vw;
+      padding: 1.6vw 2.8vw;
       border-radius: 1.8vw;
       gap: 3vw;
       font-size: 3.2vw;
@@ -192,32 +192,32 @@
     .target-banner {
       width: 97vw;
       min-width: unset;
-      padding: 2.2vw 4vw;
+      padding: 2vw 4vw;
       border-radius: 2.5vw;
-      margin-bottom: 3vw;
+      margin-bottom: 2.5vw;
       border-width: 0.5vw;
     }
     .target-label {
-      font-size: 2.8vw;
-      margin-bottom: 0.8vw;
+      font-size: 2.6vw;
+      margin-bottom: 0.5vw;
     }
     .target-box {
-      font-size: 6.5vw;
+      font-size: 6.2vw;
     }
 
-    /* Пропорции сетки: 26vw (лево) + 42vw (центр из 2 стеллажей) + 26vw (право) */
+    /* Пропорции сетки: 26vw (лево) + 42vw (центр) + 26vw (право) */
     .square-layout {
       width: 97vw;
       grid-template-columns: 26vw 42vw 26vw;
       gap: 1.5vw;
     }
     .wall-title {
-      font-size: 2.2vw;
+      font-size: 2.3vw;
       margin-bottom: 1.2vw;
     }
     .wall {
       padding: 1.2vw;
-      gap: 1.8vw;
+      gap: 2.2vw;
       border-radius: 2vw;
       border-width: 0.3vw;
     }
@@ -230,16 +230,17 @@
       border-width: 0.3vw;
     }
     .rack-label {
-      font-size: 1.9vw;
-      margin-bottom: 1vw;
+      font-size: 2vw;
+      margin-bottom: 1.2vw;
     }
     .grid-3x3 {
-      gap: 0.6vw;
+      gap: 0.8vw;
     }
+    /* Увеличенные ячейки по высоте, чтобы заполнить свободное место снизу и легче попадать пальцем */
     .cell {
-      height: 7.5vw;
-      font-size: 2.8vw;
-      border-radius: 1vw;
+      height: 13.5vw;
+      font-size: 3.4vw;
+      border-radius: 1.2vw;
       border-width: 0.25vw;
     }
   }
