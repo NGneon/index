@@ -205,7 +205,7 @@
       font-size: 6.2vw;
     }
 
-    /* Пропорция 1 : 2 : 1 (23vw + 48vw + 23vw), чтобы ВСЕ 12 ячеек по горизонтали имели ОДИНАКОВУЮ ширину! */
+    /* Пропорция 1 : 2 : 1 (23.2vw + 48vw + 23.2vw) */
     .square-layout {
       width: 97vw;
       grid-template-columns: 23.2vw 48vw 23.2vw;
@@ -246,96 +246,98 @@
     }
   }
 
-  /* 2. ГОРИЗОНТАЛЬНЫЙ РЕЖИМ НА ТЕЛЕФОНЕ (альбомная ориентация, высота экрана до 550px) */
-  @media (orientation: landscape) and (max-height: 550px) {
+  /* 2. ГОРИЗОНТАЛЬНЫЙ РЕЖИМ НА ТЕЛЕФОНЕ (альбомная ориентация, высота до 600px) */
+  @media (orientation: landscape) and (max-height: 600px) {
     body {
-      padding: 1.2vh 1.5vw;
-      height: 100vh;
-      overflow: hidden;
+      padding: 1dvh 1.5vw;
+      height: 100dvh;
+      overflow-y: auto;
     }
     h1 {
-      display: none; /* прячем заголовок, чтобы освободить место под стеллажи */
+      display: none;
     }
     .top-bar-landscape {
       display: flex;
       width: 97vw;
-      gap: 1.5vw;
-      margin-bottom: 1.5vh;
+      gap: 1.2vw;
+      margin-bottom: 1dvh;
       align-items: stretch;
+      flex-shrink: 0;
     }
     .controls {
       flex: 1;
       margin-bottom: 0;
-      padding: 1vh 1.5vw;
-      gap: 1.2vw;
-      border-radius: 1.5vh;
+      padding: 0.8dvh 1.2vw;
+      gap: 1vw;
+      border-radius: 1.2dvh;
     }
     button {
-      padding: 1.2vh 1.6vw;
-      font-size: 2.8vh;
-      border-radius: 1.2vh;
+      padding: 1dvh 1.4vw;
+      font-size: 2.7dvh;
+      border-radius: 1dvh;
     }
     .timer-box {
-      padding: 1vh 1.4vw;
-      gap: 1.5vw;
-      font-size: 2.6vh;
-      border-radius: 1.2vh;
+      padding: 0.8dvh 1.2vw;
+      gap: 1.2vw;
+      font-size: 2.5dvh;
+      border-radius: 1dvh;
     }
     .stats {
-      font-size: 2.6vh;
+      font-size: 2.5dvh;
     }
     .target-banner {
       min-width: unset;
-      width: 26vw;
+      width: 24vw;
       margin-bottom: 0;
-      padding: 0.8vh 1.5vw;
-      border-radius: 1.5vh;
+      padding: 0.6dvh 1.2vw;
+      border-radius: 1.2dvh;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
     .target-label {
-      font-size: 2vh;
-      margin-bottom: 0.2vh;
+      font-size: 2dvh;
+      margin-bottom: 0.2dvh;
     }
     .target-box {
-      font-size: 4.5vh;
+      font-size: 4.2dvh;
     }
 
-    /* Пропорция 1 : 2 : 1 (23.2vw + 48vw + 23.2vw) + масштабирование высоты через vh */
+    /* Пропорция 1 : 2 : 1 (23.2vw + 48vw + 23.2vw) */
     .square-layout {
       width: 97vw;
       grid-template-columns: 23.2vw 48vw 23.2vw;
       gap: 1.3vw;
     }
     .wall-title {
-      font-size: 2.2vh;
-      margin-bottom: 0.6vh;
+      font-size: 2.1dvh;
+      margin-bottom: 0.4dvh;
     }
     .wall {
-      padding: 1vh 0.8vw;
-      gap: 1.4vh;
-      border-radius: 1.5vh;
+      padding: 0.7dvh 0.8vw;
+      gap: 1dvh;
+      border-radius: 1.2dvh;
     }
     .wall-center {
       gap: 0.8vw;
     }
     .rack {
-      padding: 0.8vh 0.6vw;
-      border-radius: 1.2vh;
+      padding: 0.5dvh 0.6vw;
+      border-radius: 1dvh;
       min-width: 0;
     }
     .rack-label {
-      font-size: 2vh;
-      margin-bottom: 0.6vh;
+      font-size: 1.9dvh;
+      margin-bottom: 0.4dvh;
     }
     .grid-3x3 {
-      gap: 0.5vh 0.4vw;
+      gap: 0.4dvh 0.4vw;
     }
+    /* Высота рассчитана с учетом адресной строки мобильного браузера (100dvh), чтобы нижний ряд 3-6-9 и 48-51-54 всегда был виден целиком */
     .cell {
-      height: 8.6vh; /* 6 рядов по высоте идеально помещаются на 100% экрана без прокрутки */
-      font-size: 2.8vh;
-      border-radius: 0.8vh;
+      height: 6.4dvh;
+      font-size: 2.6dvh;
+      border-radius: 0.7dvh;
       min-width: 0;
     }
   }
