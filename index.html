@@ -157,8 +157,8 @@
   .cell.correct { background: #16a34a !important; color: white !important; }
   .cell.wrong { background: #dc2626 !important; color: white !important; }
 
-  /* Адаптив под мобильные устройства (768px -> 320px) полностью через vw с увеличенными ячейками */
-  @media (max-width: 768px) {
+  /* 1. ВЕРТИКАЛЬНЫЙ РЕЖИМ НА ТЕЛЕФОНЕ (портрет) */
+  @media (max-width: 768px) and (orientation: portrait) {
     body {
       padding: 2.5vw 1.5vw;
     }
@@ -205,19 +205,19 @@
       font-size: 6.2vw;
     }
 
-    /* Пропорции сетки: 26vw (лево) + 42vw (центр) + 26vw (право) */
+    /* Пропорция 1 : 2 : 1 (23vw + 48vw + 23vw), чтобы ВСЕ 12 ячеек по горизонтали имели ОДИНАКОВУЮ ширину! */
     .square-layout {
       width: 97vw;
-      grid-template-columns: 26vw 42vw 26vw;
-      gap: 1.5vw;
+      grid-template-columns: 23.2vw 48vw 23.2vw;
+      gap: 1.3vw;
     }
     .wall-title {
-      font-size: 2.3vw;
-      margin-bottom: 1.2vw;
+      font-size: 2.2vw;
+      margin-bottom: 1vw;
     }
     .wall {
-      padding: 1.2vw;
-      gap: 2.2vw;
+      padding: 1vw;
+      gap: 2vw;
       border-radius: 2vw;
       border-width: 0.3vw;
     }
@@ -225,23 +225,118 @@
       gap: 1vw;
     }
     .rack {
-      padding: 1vw;
+      padding: 0.8vw;
       border-radius: 1.5vw;
       border-width: 0.3vw;
+      min-width: 0;
     }
     .rack-label {
-      font-size: 2vw;
-      margin-bottom: 1.2vw;
+      font-size: 1.9vw;
+      margin-bottom: 1vw;
     }
     .grid-3x3 {
+      gap: 0.5vw;
+    }
+    .cell {
+      height: 12.5vw;
+      font-size: 3.1vw;
+      border-radius: 1vw;
+      border-width: 0.25vw;
+      min-width: 0;
+    }
+  }
+
+  /* 2. ГОРИЗОНТАЛЬНЫЙ РЕЖИМ НА ТЕЛЕФОНЕ (альбомная ориентация, высота экрана до 550px) */
+  @media (orientation: landscape) and (max-height: 550px) {
+    body {
+      padding: 1.2vh 1.5vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    h1 {
+      display: none; /* прячем заголовок, чтобы освободить место под стеллажи */
+    }
+    .top-bar-landscape {
+      display: flex;
+      width: 97vw;
+      gap: 1.5vw;
+      margin-bottom: 1.5vh;
+      align-items: stretch;
+    }
+    .controls {
+      flex: 1;
+      margin-bottom: 0;
+      padding: 1vh 1.5vw;
+      gap: 1.2vw;
+      border-radius: 1.5vh;
+    }
+    button {
+      padding: 1.2vh 1.6vw;
+      font-size: 2.8vh;
+      border-radius: 1.2vh;
+    }
+    .timer-box {
+      padding: 1vh 1.4vw;
+      gap: 1.5vw;
+      font-size: 2.6vh;
+      border-radius: 1.2vh;
+    }
+    .stats {
+      font-size: 2.6vh;
+    }
+    .target-banner {
+      min-width: unset;
+      width: 26vw;
+      margin-bottom: 0;
+      padding: 0.8vh 1.5vw;
+      border-radius: 1.5vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .target-label {
+      font-size: 2vh;
+      margin-bottom: 0.2vh;
+    }
+    .target-box {
+      font-size: 4.5vh;
+    }
+
+    /* Пропорция 1 : 2 : 1 (23.2vw + 48vw + 23.2vw) + масштабирование высоты через vh */
+    .square-layout {
+      width: 97vw;
+      grid-template-columns: 23.2vw 48vw 23.2vw;
+      gap: 1.3vw;
+    }
+    .wall-title {
+      font-size: 2.2vh;
+      margin-bottom: 0.6vh;
+    }
+    .wall {
+      padding: 1vh 0.8vw;
+      gap: 1.4vh;
+      border-radius: 1.5vh;
+    }
+    .wall-center {
       gap: 0.8vw;
     }
-    /* Увеличенные ячейки по высоте, чтобы заполнить свободное место снизу и легче попадать пальцем */
+    .rack {
+      padding: 0.8vh 0.6vw;
+      border-radius: 1.2vh;
+      min-width: 0;
+    }
+    .rack-label {
+      font-size: 2vh;
+      margin-bottom: 0.6vh;
+    }
+    .grid-3x3 {
+      gap: 0.5vh 0.4vw;
+    }
     .cell {
-      height: 13.5vw;
-      font-size: 3.4vw;
-      border-radius: 1.2vw;
-      border-width: 0.25vw;
+      height: 8.6vh; /* 6 рядов по высоте идеально помещаются на 100% экрана без прокрутки */
+      font-size: 2.8vh;
+      border-radius: 0.8vh;
+      min-width: 0;
     }
   }
 </style>
@@ -250,23 +345,26 @@
 
   <h1>Квадрат сортировки ВБ (1–54)</h1>
 
-  <!-- Верхняя панель: кнопки, таймер, счет -->
-  <div class="controls">
-    <button onclick="toggleTraining()" id="trainBtn">Начать тренировку</button>
-    <button onclick="toggleBlindMode()" id="blindBtn">Скрыть номера: ВЫКЛ</button>
-    
-    <div class="timer-box">
-      <div>Время: <span class="timer-current" id="currentTime">0.00 с</span></div>
-      <div>Рекорд: <span class="timer-best" id="bestTime">—</span></div>
+  <!-- Обертка верхней части (в альбомном режиме ставит панель и цель в одну строку) -->
+  <div class="top-bar-landscape">
+    <!-- Верхняя панель: кнопки, таймер, счет -->
+    <div class="controls">
+      <button onclick="toggleTraining()" id="trainBtn">Начать тренировку</button>
+      <button onclick="toggleBlindMode()" id="blindBtn">Скрыть номера: ВЫКЛ</button>
+      
+      <div class="timer-box">
+        <div>Время: <span class="timer-current" id="currentTime">0.00 с</span></div>
+        <div>Рекорд: <span class="timer-best" id="bestTime">—</span></div>
+      </div>
+
+      <div class="stats" id="statsDisplay">Очки: 0 | Ошибки: 0</div>
     </div>
 
-    <div class="stats" id="statsDisplay">Очки: 0 | Ошибки: 0</div>
-  </div>
-
-  <!-- Отдельный крупный блок целевой коробки -->
-  <div class="target-banner" id="targetBanner">
-    <div class="target-label" id="targetLabel">Текущий режим</div>
-    <div class="target-box" id="targetDisplay">Режим памятки</div>
+    <!-- Отдельный крупный блок целевой коробки -->
+    <div class="target-banner" id="targetBanner">
+      <div class="target-label" id="targetLabel">Текущий режим</div>
+      <div class="target-box" id="targetDisplay">Режим памятки</div>
+    </div>
   </div>
 
   <!-- Схема стеллажей -->
